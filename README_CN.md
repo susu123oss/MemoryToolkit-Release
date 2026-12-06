@@ -35,7 +35,8 @@
   <a href="#ai--mcp--cheat-engine--h5">扩展协作</a> ·
   <a href="#手机端系统级悬浮交互">手机端交互</a> ·
   <a href="#兼容性与运行边界">兼容性</a> ·
-  <a href="#循序渐进使用建议">使用建议</a>
+  <a href="#循序渐进使用建议">使用建议</a> ·
+  <a href="#mt-家族工具生态">家族生态</a>
 </p>
 
 <p align="center">
@@ -75,7 +76,7 @@
 | 阶段 | 核心目标 | MT 提供的技术手段 |
 | :--- | :--- | :--- |
 | **1. 发现数据** | 定位候选地址 | 精确、改善、范围、模糊、差值模糊、联合、临近、多编码字符串与 XOR 搜索 |
-| **2. 稳定定位** | 抵抗地址漂移 | `PointerMap`、多级指针链、跨重启验证、自动特征码与规则锚点 |
+| **2. 稳定定位与符号映射** | 抵抗地址漂移并还原结构 | `PointerMap`、多级指针链、自动特征码、规则锚点、六引擎通用符号树、`Il2Cpp` 解析器与 `Unreal` 自动 SDK |
 | **3. 解释变化** | 查清谁在读写与原因 | `DBGWVR` 数据硬件断点、`DBGBVR` 代码断点、寄存器现场、调用栈与 ARM64 反汇编 |
 | **4. 修改验证** | 安全验证分析假设 | 数值写入、高频冻结、实时改寄存器、`NOP` 与 ARM64 Patch（保留原字节一键还原） |
 | **5. 固化成果** | 沉淀为可复用方案 | 将指针、特征码、规则锚点、补丁与 `Flow` 流程脚本直接合成为可测试、可恢复的独立插件 |
@@ -235,8 +236,8 @@ flowchart LR
 ### AI Agent
 内置 AI 通过统一 Tool 层直接读取真实分析现场——涵盖进程与模块状态、内存读写、搜索结果、地址符号解析、非暂停断点命中、寄存器、调用栈与 ARM64 反汇编，辅助推导并验证补丁方案。支持 OpenAI / Anthropic 兼容协议，可自定义 Base URL、模型与思考深度（Thinking Level）。
 
-### MCP Server
-内置 **MCP Server**，支持 **Streamable HTTP / Session** 工作流并保留 **SSE** 兼容路径，适用于 USB 端口转发或可信 Wi-Fi 局域网环境，让桌面端支持 MCP 的 AI 编程与分析客户端直接复用手机上的实时调试能力。
+### MCP Server（`53` 个实时调试工具）
+内置 **MCP Server**，支持 **Streamable HTTP / Session**（含连接断开后的会话自动恢复）并保留 **SSE** 兼容路径，对外开放 **53** 个结构化运行时工具，适用于 USB 端口转发、可信局域网或同机 [**MT 智能体**](https://github.com/susu123oss/MT-Agent) 直接调用手机上的实时调试、符号解析与插件合成能力。
 
 ### Cheat Engine Server
 内置 CE 协议服务端，支持 PC 端 **Cheat Engine** 通过 Wi-Fi 或 USB / `iproxy` 连接手机远程扫描、查看模块与浏览内存（建议使用 CE 7.5+，推荐 CE 7.6）。
@@ -291,6 +292,19 @@ flowchart LR
 4. 定位到具体指令后，进入 **代码断点（`DBGBVR`）+ 寄存器 + 调用栈 + ARM64 反汇编** 理清逻辑。
 5. 验证好修改方案后，用 **Patch / 独立插件 / Flow 自动化** 把成果固化下来。
 6. 最后按需接入 **AI Agent / MCP / Cheat Engine / H5** 提升复杂目标的分析效率。
+
+---
+
+## MT 家族工具生态
+
+**MT MemoryToolkit（MT 内存工具）** 是 **MT 家族**的核心动态分析工作台。四款工具采用统一的工程交互标准，按系统环境与任务分工彼此互补：
+
+| 产品 | 核心定位 | 适用安装环境 | 官方下载仓库 |
+| :--- | :--- | :--- | :--- |
+| **MT 内存工具**（当前仓库） | iOS ARM64 动态内存分析、硬件断点调试与自动化工作台 | **`TrollStore` · `Rootless` · `RootHide` · `Rootful`**（`iOS 14.0+`） | [**前往下载**](https://github.com/susu123oss/MemoryToolkit-Release/releases/latest) |
+| [**MT 内存工具 Dark**](https://github.com/susu123oss/MemoryToolkitDark-Release) | 高系统免越狱 `arm64e` 动态内存分析与硬件断点工作台 | 全能签 / 个人证书 `.tipa / .ipa` · 免越狱 · 免巨魔（`iOS 17.0–18.7.1` · `26.0–26.0.1`） | [前往下载](https://github.com/susu123oss/MemoryToolkitDark-Release/releases/latest) |
+| [**MT 智能体**](https://github.com/susu123oss/MT-Agent) | 原生 iOS / iPadOS AI 工程工作站（Codex、Runtime 工具链、Git、静态逆向与 MT MCP 联动） | `TrollStore` · `Rootless` · `RootHide` · `Rootful`（`iOS 15.0+`） | [前往下载](https://github.com/susu123oss/MT-Agent/releases/latest) |
+| [**MT 连点器**](https://github.com/susu123oss/MT-Auto-clicker) | 独立悬浮视觉识别（`PP-OCRv6` / 找图 / 找色 / 节点）与触控自动化运行时 | `TrollStore` · `Rootless` · `RootHide` · `Rootful`（`iOS 14.0+`） | [前往下载](https://github.com/susu123oss/MT-Auto-clicker/releases/latest) |
 
 ---
 

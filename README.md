@@ -35,7 +35,8 @@
   <a href="#ai--mcp--cheat-engine--h5">Collaboration</a> ·
   <a href="#on-device-floating-hud">Mobile HUD</a> ·
   <a href="#compatibility--runtime-boundaries">Compatibility</a> ·
-  <a href="#getting-started-path">Getting Started</a>
+  <a href="#getting-started-path">Getting Started</a> ·
+  <a href="#mt-family-ecosystem">MT Family</a>
 </p>
 
 <p align="center">
@@ -75,7 +76,7 @@ Most mobile memory utilities stop at *"search a number → overwrite a number"*.
 | Stage | Objective | How MemoryToolkit Solves It |
 | :--- | :--- | :--- |
 | **1. Discover Data** | Locate candidate addresses | Exact, Refine, Range, Fuzzy, Delta Fuzzy, Group/Union, Nearby, Multi-Encoding String, and XOR scans |
-| **2. Anchor Reliably** | Survive ASLR &amp; restarts | Streaming `PointerMap`, multi-level pointer chains, cross-restart verification, Auto Signatures, and Rule Anchors |
+| **2. Anchor &amp; Map Symbols** | Survive restarts &amp; inspect types | Streaming `PointerMap`, multi-level pointer chains, Auto Signatures, Rule Anchors, 6-Engine Symbol Tree, `Il2Cpp` Inspector, and `Unreal` Auto-SDK |
 | **3. Explain Behavior** | Find who reads/writes &amp; why | `DBGWVR` data watchpoints, `DBGBVR` code breakpoints, live register states, call stacks, and ARM64 disassembly |
 | **4. Validate Changes** | Test hypotheses safely | Direct writes, high-frequency freezing, live register edits, `NOP`, and ARM64 patches with original-byte restoration |
 | **5. Solidify Results** | Make findings reusable | Package pointers, signatures, rule anchors, patches, and structured `Flow` scripts into standalone `.dylib` plugins |
@@ -115,6 +116,7 @@ Inspect surrounding memory structures and transition seamlessly from raw data to
 - **Live Context Inspection**: Synchronized typed value / Hex view, in-place refresh, and streaming `Str` string page browsing.
 - **Standalone String Editor**: Dedicated multi-encoding string inspector and editor (`UTF-8`, `UTF-16LE`, `UTF-16BE`) with safe boundary write-back.
 - **Cross-Tool Handoff**: Jump directly from pointers, watchpoint hits, or stack frames into the Memory Viewer or ARM64 Disassembler.
+- **Module Dumper &amp; Engine Symbol Inspection**: Dump loaded Mach-O modules on device, browse the 6-engine **Universal Symbol Tree** (`Il2Cpp`, `Unreal`, `Cocos`, `Flutter`, `Swift`, `ObjC`), inspect live Unity `Il2Cpp` classes/fields/methods, and generate `Unreal Engine` Auto-SDK headers.
 
 <p align="center">
   <img src="assets/screenshots/en-03-viewer.png" width="260" alt="Memory Viewer Context Inspection" />
@@ -235,8 +237,8 @@ This is what separates **MemoryToolkit** from a plain value scanner: **finding a
 ### Built-in AI Agent
 Instead of guessing from text prompts alone, the built-in AI Agent reads live runtime facts through a unified read-only/validation tool layer—inspecting process state, memory regions, search results, module symbols, non-pausing breakpoints, registers, call stacks, and ARM64 disassembly to formulate verifiable patch plans. Supports OpenAI- and Anthropic-compatible APIs with configurable Base URL, model, and Thinking budget.
 
-### MCP Server
-Built-in **Model Context Protocol** server supporting **Streamable HTTP / Session** (`/mcp`) alongside legacy **SSE** (`/sse`). Ideal over USB port forwarding or trusted Wi-Fi LAN so desktop AI coding/reversing clients can orchestrate live iPhone runtime inspection, patch validation, and plugin assembly.
+### MCP Server (`53` Live Runtime Tools)
+Built-in **Model Context Protocol** server supporting **Streamable HTTP / Session** (`/mcp`, with automatic stale-session recovery) alongside legacy **SSE** (`/sse`). Exposes **53** structured runtime tools over USB port forwarding or trusted Wi-Fi LAN so desktop AI clients or on-device [**MT Agent**](https://github.com/susu123oss/MT-Agent) can orchestrate live iPhone runtime inspection, symbol browsing, patch validation, and plugin assembly.
 
 ### Cheat Engine Server
 Built-in `ceserver` protocol service allowing desktop **Cheat Engine** (`CE 7.5+` supported, `CE 7.6` recommended) to connect over USB/`iproxy` or Wi-Fi for remote scanning, module inspection, and memory browsing.
@@ -291,6 +293,19 @@ If you are new to **MT MemoryToolkit**, exploring its modules in this order keep
 4. Once you catch the instruction, step into **Code Breakpoints (`DBGBVR`) + Registers + Call Stack + ARM64 Disassembler**.
 5. After verifying your modification logic, solidify it with **Patch / Standalone Plugin / Flow Automation**.
 6. Finally, connect **AI Agent / MCP / Cheat Engine / H5** whenever external automation or desktop collaboration helps.
+
+---
+
+## MT Family Ecosystem
+
+**MT MemoryToolkit** is the flagship dynamic debugging workbench of the **MT Family**—four specialized iOS engineering tools sharing unified design craft and cross-tool workflows:
+
+| Product | Positioning | Target Environment | Public Releases |
+| :--- | :--- | :--- | :--- |
+| **MT MemoryToolkit** *(Current)* | iOS ARM64 Dynamic Memory Analysis, Hardware Breakpoint &amp; Automation Workbench | **`TrollStore` · `Rootless` · `RootHide` · `Rootful`** (`iOS 14.0+`) | [**Releases**](https://github.com/susu123oss/MemoryToolkit-Release/releases/latest) |
+| [**MT MemoryToolkit Dark**](https://github.com/susu123oss/MemoryToolkitDark-Release) | High-iOS Sideload `arm64e` Dynamic Memory Analysis &amp; Hardware Breakpoint Workbench | Sideload `.tipa / .ipa` · No JB · No TrollStore (`iOS 17.0–18.7.1` · `26.0–26.0.1`) | [Releases](https://github.com/susu123oss/MemoryToolkitDark-Release/releases/latest) |
+| [**MT Agent**](https://github.com/susu123oss/MT-Agent) | Native iOS/iPadOS AI Engineering Workstation (Codex, Runtimes, Git, ReverseTools &amp; Live MT MCP) | `TrollStore` · `Rootless` · `RootHide` · `Rootful` (`iOS 15.0+`) | [Releases](https://github.com/susu123oss/MT-Agent/releases/latest) |
+| [**MT AutoClicker**](https://github.com/susu123oss/MT-Auto-clicker) | Persistent Visual Recognition (`PP-OCRv6` / Image / Color / Node) &amp; Touch Automation Runtime | `TrollStore` · `Rootless` · `RootHide` · `Rootful` (`iOS 14.0+`) | [Releases](https://github.com/susu123oss/MT-Auto-clicker/releases/latest) |
 
 ---
 
